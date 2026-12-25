@@ -1,9 +1,10 @@
 <template>
   <footer class="site-footer">
+    <FestiveTreeline v-if="festive" />
     <div class="site-footer__inner">
       <div class="site-footer__brand">
         <NuxtLink to="/" class="site-footer__logo-link" aria-label="HerStory Africa home">
-          <Logo size="2rem" />
+          <Logo size="2rem" :festive="festive" />
         </NuxtLink>
         <p class="site-footer__tagline">
           The women history forgot to teach you.
@@ -100,6 +101,17 @@
         <p class="site-footer__line">
           Built with care for the women who came before us.
         </p>
+        <p v-if="festive" class="site-footer__line site-footer__festive">
+          Happy holidays from HerStory Africa.
+          <button
+            type="button"
+            class="site-footer__snow"
+            @click="setValue('festiveSnow', !festiveSnow)"
+          >
+            <LucideSnowflake :size="16" aria-hidden="true" />
+            Falling snow: {{ festiveSnow ? "on" : "off" }}
+          </button>
+        </p>
       </div>
     </div>
   </footer>
@@ -107,10 +119,14 @@
 
 <script setup lang="ts">
 const currentYear = new Date().getFullYear()
+
+const { festive } = useFestive()
+const { festiveSnow, setValue } = useApp()
 </script>
 
 <style scoped>
 .site-footer {
+  position: relative;
   border-top: 1px solid var(--border-light);
   background: var(--surface-muted);
   margin-top: 32px;
@@ -241,5 +257,34 @@ const currentYear = new Date().getFullYear()
   font-size: 13px;
   color: var(--text-muted);
   margin: 0;
+}
+
+.site-footer__festive {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  width: 100%;
+}
+
+.site-footer__snow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* The snow never falls for these readers, so there is nothing to switch. */
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__snow {
+    display: none;
+  }
 }
 </style>

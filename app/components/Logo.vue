@@ -42,6 +42,34 @@
       <circle cx="36" cy="44" r="1.5" fill="#c8941a" opacity="0.6" />
     </g>
 
+    <!-- Holiday hat, tipped over the crown of the mark. It rises above the
+         viewBox, which is why the svg lets its overflow show. -->
+    <g v-if="festive" class="logo-svg__hat" transform="translate(32 13) rotate(-10)">
+      <path
+        d="M-14,-1 C-12,-13 -4,-21 6,-20 C14,-19 20,-13 22,-5 C17,-9 14,-10 11,-9 C13,-6 14,-4 14,-1 Z"
+        fill="#c42020"
+      />
+      <path
+        d="M11,-9 C7,-12 3,-12 0,-10"
+        fill="none"
+        stroke="#7e1212"
+        stroke-width="1.2"
+        stroke-linecap="round"
+        opacity="0.6"
+      />
+      <rect
+        x="-17"
+        y="-3"
+        width="34"
+        height="7.5"
+        rx="3.75"
+        fill="#fffaf3"
+        stroke="#e0cfc0"
+        stroke-width="1"
+      />
+      <circle cx="22.5" cy="-3" r="4.2" fill="#fffaf3" stroke="#e0cfc0" stroke-width="1" />
+    </g>
+
     <template v-if="full">
       <line
         x1="62"
@@ -82,10 +110,13 @@ withDefaults(
   defineProps<{
     full?: boolean;
     size?: string;
+    /** Wear the holiday hat. */
+    festive?: boolean;
   }>(),
   {
     full: true,
     size: "2.25rem",
+    festive: false,
   },
 );
 </script>
@@ -94,5 +125,22 @@ withDefaults(
 .logo-svg {
   display: block;
   color: var(--text-primary);
+  overflow: visible;
+}
+
+.logo-svg__hat {
+  animation: logo-hat-on 0.4s ease-out;
+}
+
+@keyframes logo-hat-on {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-svg__hat {
+    animation: none;
+  }
 }
 </style>

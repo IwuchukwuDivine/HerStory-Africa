@@ -13,6 +13,7 @@ export default () => {
     isSubscribed,
     preferredVoiceName,
     playbackSpeed,
+    festiveSnow,
   } = storeToRefs(store);
 
   return {
@@ -26,6 +27,7 @@ export default () => {
     isSubscribed,
     preferredVoiceName,
     playbackSpeed,
+    festiveSnow,
     setValue: store.setValue,
     toggleFavorite: store.toggleFavorite,
     markAsRead: store.markAsRead,

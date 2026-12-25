@@ -3,6 +3,7 @@ type SettableState = {
   subscribedEmail: string;
   preferredVoiceName: string;
   playbackSpeed: number;
+  festiveSnow: boolean;
 };
 
 /** The profile or article the reader last left unfinished ("Continue reading"). */
@@ -36,6 +37,7 @@ export const useAppStore = defineStore(
     const subscribedEmail = ref("");
     const preferredVoiceName = ref("");
     const playbackSpeed = ref(1);
+    const festiveSnow = ref(true);
     const lastOpened = ref<LastOpened | null>(null);
     const lastVisitAt = ref(0);
 
@@ -44,6 +46,7 @@ export const useAppStore = defineStore(
       subscribedEmail,
       preferredVoiceName,
       playbackSpeed,
+      festiveSnow,
     };
 
     function setValue<K extends keyof SettableState>(key: K, value: SettableState[K]) {
@@ -117,6 +120,7 @@ export const useAppStore = defineStore(
       isSubscribed,
       preferredVoiceName,
       playbackSpeed,
+      festiveSnow,
       lastOpened,
       lastVisitAt,
       setValue,

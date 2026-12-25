@@ -2,7 +2,7 @@
   <nav ref="navRef" class="navbar">
     <div class="navbar__inner">
       <NuxtLink to="/" class="navbar__logo" aria-label="HerStory Africa home">
-        <Logo size="2.25rem" />
+        <Logo size="2.25rem" :festive="festive" />
       </NuxtLink>
 
       <div class="navbar__desktop">
@@ -65,6 +65,7 @@
         </button>
       </div>
     </div>
+    <FestiveLights v-if="festive" />
   </nav>
 
   <!-- Mobile drawer -->
@@ -80,7 +81,7 @@
     <Transition name="drawer-panel">
       <aside v-if="drawerOpen" class="drawer">
         <div class="drawer__header">
-          <Logo size="2rem" />
+          <Logo size="2rem" :festive="festive" />
           <button
             type="button"
             class="icon-btn drawer__close"
@@ -122,6 +123,8 @@ const isDark = import.meta.client
   : ref(false);
 const toggleDark = useToggle(isDark);
 const mounted = useMounted();
+
+const { festive } = useFestive();
 
 const drawerOpen = ref(false);
 const searchOpen = useSearchOpen();

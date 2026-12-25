@@ -1,4 +1,5 @@
 <template>
+  <FestiveBackdrop />
   <NuxtLayout>
     <div class="error-page">
       <div class="error-page__content">

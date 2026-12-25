@@ -1,4 +1,5 @@
 <template>
+  <FestiveBackdrop />
   <NuxtLayout>
     <NuxtPage />
     <Analytics />

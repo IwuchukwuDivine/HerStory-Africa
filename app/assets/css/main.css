@@ -732,6 +732,22 @@ summary:focus-visible {
   background: linear-gradient(165deg, var(--surface) 0%, var(--surface-muted) 100%);
 }
 
+/* While it snows (Festive/Backdrop.vue) the snow lies behind the page, so the
+   sections that paint their own background let it through. The `html` outranks their scoped styles. */
+html.snowing .wash {
+  background: linear-gradient(
+    165deg,
+    transparent 0%,
+    color-mix(in srgb, var(--surface-muted) 65%, transparent) 100%
+  );
+}
+html.snowing .site-footer {
+  background: color-mix(in srgb, var(--surface-muted) 65%, transparent);
+}
+html.snowing .bulletin {
+  background: transparent;
+}
+
 /* Cards on dark get a 1px rule instead of a shadow. */
 .dark .card {
   box-shadow: none;
